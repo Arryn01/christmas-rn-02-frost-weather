@@ -2,7 +2,7 @@ import { Text, type TextProps, type TextStyle } from 'react-native';
 
 import { useTheme, type ColorName } from '@/theme';
 
-export type TextVariant = 'caption' | 'body' | 'heading' | 'title';
+export type TextVariant = 'caption' | 'body' | 'heading' | 'title' | 'super';
 
 type AppTextProps = TextProps & {
   variant?: TextVariant;
@@ -26,6 +26,7 @@ export function AppText({ variant = 'body', color = 'text', style, children, ...
     body: { fontSize: fontSize.body, fontWeight: fontWeight.regular },
     heading: { fontSize: fontSize.heading, fontWeight: fontWeight.medium },
     title: { fontSize: fontSize.title, fontWeight: fontWeight.bold },
+    super: { fontSize: fontSize.super, fontWeight: fontWeight.bold },
   };
   
 return <Text style={[variantStyles[variant], { color: colors[color] }, style]} {...rest}>{children}</Text>;

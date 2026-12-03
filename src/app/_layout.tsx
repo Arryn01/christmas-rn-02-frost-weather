@@ -11,7 +11,7 @@ export default function RootLayout() {
   return (
     <AppThemeProvider>
       <NavigationThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack screenOptions={{ headerTransparent: false }}>
+        <Stack screenOptions={{ headerTransparent: false, headerShown: false }}>
           <Stack.Screen name="index" />
         </Stack>
         <StatusBar style="auto" />

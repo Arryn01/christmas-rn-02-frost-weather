@@ -1,17 +1,17 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useTheme } from '@/theme';
+import { StyleSheet, View } from 'react-native';
 
 export function Divider() {
+
+  const { colors, spacing } = useTheme();
+  
   return (
-    <View style={styles.container}>
-      <Text>Hello World</Text>
-    </View>
+    <View style={[styles.divider, { backgroundColor: colors.border, marginVertical: spacing.sm }]} />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  divider: {
+    height: 1,
   },
 });
